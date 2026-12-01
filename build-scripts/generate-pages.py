@@ -600,6 +600,14 @@ pages["contact.html"] = head(
 </ul>
 </div>
 </section>
+
+<section class="band band-white">
+<div class="wrap">
+<h2 class="h2">Joining BOLTE?</h2>
+<p>Start with the all-member questionnaire. It runs in your browser: your answers stay on your device until you export the file and email it to the founders.</p>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../forms/all-member-questionnaire.html">Open the questionnaire</a></p>
+</div>
+</section>
 ''' + FOOT
 
 # ------------------------------------------------------------------ legal
@@ -613,7 +621,8 @@ pages["legal.html"] = head(
 <div class="wrap">
 <div class="legal">
 <h2>Privacy</h2>
-<p>This website does not use cookies, analytics or tracking, and it has no forms or user accounts. Fonts are hosted on this site, so no third party sees your visit.</p>
+<p>This website does not use cookies, analytics or tracking. The public pages have no forms or user accounts. Fonts are hosted on this site, so no third party sees your visit.</p>
+<p>The joining questionnaire is a separate page. It stores your draft answers only in your browser (local storage) and sends nothing to us; you choose if and when to export the file and email it to the founders.</p>
 <p>If you email us, we use your message and address only to reply and to follow up on your enquiry. We do not sell or share them. To ask us to delete correspondence, email <a class="link" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Team photographs</h2>
 <p>Team portraits and names are published with each person's consent. Anyone can ask us to change how they are shown, or to remove their portrait, by emailing the address above.</p>

@@ -9,7 +9,6 @@ on:
       - "assets/animations/**"
       - "assets/logos/**"
       - "forms/**"
-      - "website/assets/hfp/**"
       - ".github/workflows/pages.yml"
       - "build-scripts/package-pages.sh"
       - "build-scripts/generate-pages.py"
