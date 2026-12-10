@@ -13,18 +13,18 @@ Consolidates each project repo's planning docs (`SPEC` + `ARCHITECTURE` + `API`,
 - **Functions:** register item → check-out (dual-custodian + fresh liveness) → check-in → shift handover (dual-out + dual-in signatures + count reconcile) → quarantine/dispose → signed audit export → `verify_chain`.
 - **Offline:** SQLCipher AES-256 local DB, hash-chained journal, removable-media export only.
 
-## DAFV — Concept TRL 1–2, spec-only
+## DAFV — Designed on paper
 - **Users:** depot receiving-dock auditor/operator.
 - **Functions:** acquire image (JTAG/UART/USB/file) → dual-hash (BLAKE3 + SHA-256) → manifest issue → Ed25519 verify → RFID provision/bind → PASS/FAIL/INCONCLUSIVE verdict + evidence → signed report. Never auto-flashes.
 - **Offline:** static Rust binary, local trust roots, content-addressed store.
 
-## C4ISR-DFE — Concept TRL 1–2, spec-only
+## C4ISR-DFE — Designed on paper
 - **Users:** vehicle/bunker command users.
 - **Functions:** ingest ADS-B/UAV-coords/RF-bearings/GPS tracks → normalize to TrackReport → associate/track/coast → geofence/proximity/silence/SOS events → offline MBTiles map → compressed protobuf UDP delta mesh sync → export snapshot.
 - **Offline:** MBTiles on device, store-and-forward, idempotent sequenced deltas.
 
 ## TBR-HS — Designed (beyond concept), safety-gated
-- **What it is:** a motion sensor that uses microwave signals (which the human body absorbs) to track the movement of nearby people, including through barriers, and shows their positions on a screen like a minimap. Uses: tracking enemy movement at the frontline, and locating people in search-and-rescue missions. Tracking personnel health is an added feature, not the core.
+- **What it is:** a people-sensing system that finds nearby people, including through barriers, tells them apart from water-filled objects, and shows each as a single point on a minimap (worn on the arm or mounted on a weapon). Friendlies show via signed tags; everyone else is unidentified. Uses: frontline situational awareness and search and rescue. Health tracking is an optional added feature.
 - **Users:** squad, rescue teams, medic (advisory only, human decides).
 - **Functions:** BLE/UWB ingest → Butterworth + FFT DSP → vitals scores (STABLE/WATCH/URGENT + confidence) + radar motion verdicts (NO_MOTION/POSSIBLE/MOTION + arc/SNR) → Ed25519 IFF friend/unknown → 60–180° HUD + encrypted alert log + bench replay.
 - **Safety:** phantoms before people; no human contact until safety/ethics review + both-founders sign-off; advisory labels only, never auto-triage.
