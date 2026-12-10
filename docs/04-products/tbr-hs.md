@@ -3,7 +3,7 @@
 Source: [tbr-hs](https://github.com/garba-the-analyst/tbr-hs) repo (planning pack: `ARCHITECTURE` + `DATABASE` + `API` + `ROADMAP` + `RISKS`). Design complete (architecture, signal chain, data model, interfaces); no code yet.
 
 ## What it is
-A motion sensor that uses microwave signals, which the human body absorbs, to track the movement of nearby people, including through barriers. Positions appear on a screen like a minimap. Uses: tracking enemy movement at the frontline, and locating people in search-and-rescue missions. Tracking personnel health with wearable vitals is an added feature, not the core.
+A people-sensing system. Microwave signals and supporting sensors find nearby people, including through barriers, and tell them apart from water-filled objects. Each person appears as a single point on a minimap, worn on the arm or mounted on a weapon. Friendlies carry signed tags; everyone else is shown as unidentified, never as hostile. Uses: situational awareness at the frontline, and locating people in search-and-rescue missions. Health tracking with wearable vitals is an optional added feature. Cellular-network sensing is a study track, and the sensing core is studied in parallel with the silent recon and mapping drone.
 
 ## Problem
 At the frontline a squad cannot see who is moving behind a wall or around a corner, and friend and foe are hard to tell apart. In search and rescue, finding people trapped behind obstacles costs critical time.
