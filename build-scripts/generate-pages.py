@@ -14,8 +14,8 @@ SITE = (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2].strip("/") else "https:
 # ------------------------------------------------------------------ team data
 # Members who chose initials-only display (roster Q9) are shown as initials until they re-consent.
 TEAM_FOUNDERS = [
-    ("Abdullahi Garba", "Co-founder, CEO and CTO", "Leads engineering direction, R&amp;D programmes and product architecture.", "p1-garba.jpg"),
-    ("Essien Frances", "Co-founder, COO and Research Lead", "Leads operations, partnerships, compliance and the research programme.", "p2-frances.jpg"),
+    ("Abdullahi Garba", "Co-founder, CEO and CTO", "Leads engineering direction, R&amp;D projects and product architecture.", "p1-garba.jpg"),
+    ("Essien Frances", "Co-founder, COO and Research Lead", "Leads operations, partnerships, compliance and the research project.", "p2-frances.jpg"),
 ]
 TEAM_CORE = [
     ("David Uzondu", "Lead Engineer", "Hardware, embedded and RF systems, and engineering standards.", "c-david.jpg"),
@@ -32,16 +32,14 @@ def sysmap():
     W, H, cx, cy = 860, 700, 430, 350
     inner = [("Systems engineering", -90), ("Aerospace", -30), ("Cybersecurity", 30),
              ("Robotics and autonomy", 90), ("Computing and AI", 150), ("Telecom and RF", 210)]
-    outer = [("Agriculture", -60), ("Healthcare", 0), ("Energy", 60),
-             ("Transportation", 120), ("Education tech", 180), ("Financial tech", 240)]
+    outer = []
     R, RX, RY = 180, 335, 300
     def cw(t): return round(len(t) * 10.6 + 32)
     s = []
-    s.append(f'<svg class="sm-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="sm-t sm-d" xmlns="http://www.w3.org/2000/svg">')
+    s.append(f'<svg class="sm-svg" viewBox="150 110 560 480" role="img" aria-labelledby="sm-t sm-d" xmlns="http://www.w3.org/2000/svg">')
     s.append('<title id="sm-t">BOLTE capability map</title>')
     s.append('<desc id="sm-d">Defence and security sits at the centre. Around it are six engineering disciplines: systems engineering, aerospace, cybersecurity, robotics and autonomy, computing and AI, and telecommunications and RF. An outer dashed ring shows sectors on the roadmap: agriculture, healthcare, energy, transportation, education technology and financial technology.</desc>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#68b0ff" stroke-opacity=".3"/>')
-    s.append(f'<ellipse class="sm-ring" cx="{cx}" cy="{cy}" rx="{RX}" ry="{RY}" fill="none" stroke="#a9bdd8" stroke-opacity=".5" stroke-dasharray="3 7" style="--d:1.5s"/>')
     pos = []
     for i, (t, a) in enumerate(inner):
         r = math.radians(a)
@@ -72,8 +70,6 @@ def maplist():
 <p class="sm-core-l">Defence and security</p>
 <p class="sm-l-h">Engineering disciplines</p>
 <ul><li style="--i:0">Systems engineering</li><li style="--i:1">Aerospace</li><li style="--i:2">Cybersecurity</li><li style="--i:3">Robotics and autonomy</li><li style="--i:4">Computing and AI</li><li style="--i:5">Telecom and RF</li></ul>
-<p class="sm-l-h">Sectors on the roadmap</p>
-<ul class="dashed"><li style="--i:6">Agriculture</li><li style="--i:7">Healthcare</li><li style="--i:8">Energy</li><li style="--i:9">Transportation</li><li style="--i:10">Education tech</li><li style="--i:11">Financial tech</li></ul>
 </div>'''
 
 # ------------------------------------------------------------------ shared chrome
@@ -125,7 +121,6 @@ FOOT = f'''</main>
 <div>
 <img src="assets/img/bolte-lockup.png" alt="BOLTE" width="98" height="28">
 <p>Nigerian research and engineering company building indigenous defence and security technology.</p>
-<p>BOLTE is being incorporated in Nigeria.</p>
 </div>
 <div>
 <h4>Explore</h4>
@@ -196,69 +191,60 @@ def tracker(done):
         out.append(f'<li class="{c}"><i></i>{n}</li>')
     return '<ol class="trk" aria-label="Progress through the BOLTE model">' + "".join(out) + '</ol>'
 
+IMGS = {'aeropulse-ng': ('aeropulse-scope.jpg', 'Tactical picture screen from the AeroPulse-NG software prototype: a radar display with aircraft tracks, alerts and a live source panel.', 'The AeroPulse-NG tactical picture, from the software prototype running on simulated signals.', 1200, 771), 'hfp-x': ('hfpx-flight-configurations.jpg', 'HFP-X drawing showing the platform in hover, transition and horizontal flight, with thrust, weight and lift vectors.', 'HFP-X flight configurations: hover, transition and horizontal flight. A design drawing; dimensions are still to be confirmed.', 1500, 938)}
+
+def _img(i): return IMGS[i]
 PROGS = [
  dict(id="aeropulse-ng", name="AeroPulse-NG", full="Tactical Radar and Airspace Surveillance Engine", flagship=True,
-  dom="Aerospace, defence, computing", mat="Software prototype built", done=5,
-  one="Offline airspace surveillance on low-cost radio hardware.",
+  dom="Aerospace, defence, computing", mat="Prototype built", done=5,
+  one="Offline airspace awareness on low-cost radio hardware.",
   body=[("The need", "Secondary aerodromes and tactical sites often lack affordable low-altitude surveillance. Imported systems are costly, depend on connectivity and power, and are hard to maintain locally."),
-        ("The approach", "An offline surveillance workstation that runs on low-cost software-defined radio and a standard PC. It receives aircraft transponder and ACARS messages, tracks aircraft, and raises conflict, emergency and geofence alerts. It is advisory: an operator decides."),
-        ("Current status", "The software prototype is built and runs on simulated radio signals. We are waiting on the hardware components for real-time testing with live signals.")],
-  rm=[("Now", "Obtain the radio hardware for real-time testing with live signals."),
-      ("Next", "Live-signal testing, then a field trial at a secondary aerodrome or tactical site."),
-      ("Then", "Publish the trial report and prove a second use case."),
-      ("Later", "First pilot and deployment to secondary aerodromes and tactical users.")],
-  img=("aeropulse-scope.jpg", "Tactical picture screen from the AeroPulse-NG software prototype: a radar display with aircraft tracks, alerts and a live source panel.", "The AeroPulse-NG tactical picture, from the software prototype running on simulated signals.", 1200, 771)),
+        ("The approach", "An offline workstation built on a software-defined radio and a standard PC. It tracks aircraft and raises conflict, emergency and geofence alerts. It is advisory: an operator decides."),
+        ("Where it stands", "The software prototype is built and runs on simulated signals. Live-signal testing is next.")],
+  img=_img("aeropulse-ng")),
+ dict(id="argus", name="ARGUS", full="Through-wall people sensing, in two variants",
+  dom="Defence, search and rescue, sensing", mat="In design", done=4,
+  one="Shows where people are around you, even behind walls, as points on a minimap.",
+  body=[("The need", "A squad cannot see who is behind a wall. A rescue team cannot see who is under rubble. Searching blind costs time, and sometimes lives."),
+        ("The approach", "A wearable sensor that finds people nearby, including through barriers, and shows each as one point. ARGUS covers the sector in front of the wearer. ARGUS-360 covers every direction. Anyone it cannot identify is shown as unidentified, never as hostile."),
+        ("Where it stands", "The design is detailed. Bench simulation comes first, and nothing is tested on people before a safety and ethics review.")]),
+ dict(id="ghost", name="GHOST UAS", full="Guided High-endurance Observation, Stealth and Tactical unmanned aircraft system",
+  dom="Aerospace, sensing", mat="Concept and study", done=2,
+  one="A quiet, long-endurance drone that maps an area in 3D.",
+  body=[("The need", "Observing and surveying ground from the air is limited by noise, short flight time and the cost of imported aircraft."),
+        ("The approach", "A low-noise unmanned aircraft designed for long flights and detailed 3D mapping. A human operator directs every mission."),
+        ("Where it stands", "The project proposal and feasibility study are drafted. No hardware is built.")]),
+ dict(id="orion", name="ORION", full="Virtual laboratory",
+  dom="Life sciences, chemistry, research computing", mat="In specification", done=2,
+  one="A virtual laboratory for microbes, chemistry and biochemistry, simulated with real physics.",
+  body=[("The need", "Early laboratory work is slow and costly, and some of it carries risk. Good simulation lets researchers test ideas before they go near a bench."),
+        ("The approach", "A desktop environment where researchers set up a virtual experiment and watch it run, with the physics and chemistry modelled at a level they can trust. It supports work in healthcare, agriculture and biosecurity, first for our own team and later for partner organisations."),
+        ("Where it stands", "The specification is written and with its science lead for review.")]),
  dict(id="asol", name="ASOL", full="Armory Shift and Ordnance Log",
-  dom="Defence logistics", mat="Designed on paper", done=4,
-  one="Armoury custody and ordnance logging without paper ledgers.",
-  body=[("The need", "Armoury custody still runs on paper ledgers. Check-in and check-out are slow to audit, single-custodian handovers leave accountability gaps, and unfit personnel can draw equipment unchecked."),
-        ("The approach", "An offline armoury desk with barcode and RFID check-in and out, enforced dual-custodian shift handovers, a fitness-for-duty check before release, and an encrypted local database."),
-        ("Current status", "The system is designed and planned on paper: architecture, data model and interfaces are written. The working prototype is the next step.")],
-  rm=[("Now", "Walk through the real armoury workflow with domain advisers and map today's paper forms to the design."),
-      ("Next", "Build a working prototype with simulated scanners, after the first prototype's trial report and a resource review."),
-      ("Then", "Field pilot with real barcode and RFID hardware at an armoury, audited by an independent count."),
-      ("Later", "Harden, add multi-desk support, and ship a deployable kit with training material.")]),
- dict(id="dafv", name="DAFV", full="Defense Asset and Firmware Verifier",
-  dom="Cybersecurity, industrial", mat="Designed on paper", done=4,
+  dom="Defence logistics", mat="In design", done=4,
+  one="Armory custody without paper ledgers.",
+  body=[("The need", "Armory custody still runs on paper. Records are slow to audit, a handover with one custodian leaves a gap in accountability, and a ledger can be changed without anyone knowing."),
+        ("The approach", "An offline desk for the armory. Every item that leaves or returns is logged, every handover needs two accountable people, and the record is encrypted and tamper-evident."),
+        ("Where it stands", "The design is detailed. The prototype is next.")]),
+ dict(id="dafv", name="DAF-V", full="Defence Asset and Firmware Verifier",
+  dom="Cybersecurity, industrial", mat="In design", done=4,
   one="Proof that hardware and firmware are what they claim to be.",
-  body=[("The need", "Depots receive hardware and firmware with no local way to prove where it came from. Tampered or swapped binaries can be deployed without anyone noticing."),
-        ("The approach", "An offline audit station at the receiving dock. It reads a device image, checks it against a signed manifest, and binds the result to the asset. A person accepts or rejects it; it never flashes anything automatically."),
-        ("Current status", "Designed on paper: architecture, data model and interfaces are written. The lab prototype is the next step.")],
-  rm=[("Now", "Review the design with domain advisers and line up parts for a lab setup."),
-      ("Next", "Lab prototype that checks device images against signed manifests, after the first prototype's trial report and a resource review."),
-      ("Then", "Connect to real device interfaces and asset tags."),
-      ("Later", "Pilot at a depot receiving dock.")]),
+  body=[("The need", "Depots receive hardware and firmware with no local way to prove where it came from. A tampered or swapped binary can be deployed without anyone noticing."),
+        ("The approach", "An offline audit station at the receiving dock. It checks a device's firmware against a signed record from its maker and links the result to the asset. A person accepts or rejects it; the station never changes the device."),
+        ("Where it stands", "The design is detailed. The lab prototype is next.")]),
  dict(id="c4isr-dfe", name="C4ISR-DFE", full="Tactical C4ISR Data Fusion Engine",
-  dom="Communications, computing and AI", mat="Designed on paper", done=4,
+  dom="Communications, computing and AI", mat="In design", done=4,
   one="One offline picture for dispersed units on weak links.",
-  body=[("The need", "Vehicles and bunkers lack a single offline picture. Aircraft, drone, radio-bearing and GPS tracks arrive in separate tools and are lost when links degrade."),
-        ("The approach", "A command dashboard that merges those tracks onto an offline map and shares compact updates between units over lossy links, with store-and-forward so nothing is dropped."),
-        ("Current status", "Designed on paper: architecture, data model and interfaces are written, reusing lessons from the AeroPulse-NG prototype. The lab prototype is the next step.")],
-  rm=[("Now", "Review the design with domain advisers and prepare simulated sensor feeds."),
-      ("Next", "Lab fusion of several sensor feeds into one known picture, after the first prototype's trial report and a resource review."),
-      ("Then", "Two-station mesh that stays in sync through link loss."),
-      ("Later", "Pilot in a vehicle or bunker.")]),
- dict(id="tbr-hs", name="TBR-HS", full="Tactical Biometric Radar and Health System",
-  dom="Defence, search and rescue, sensing", mat="Designed, beyond concept", done=4,
-  one="A people-sensing system that shows each nearby person as a point on a minimap, worn on the arm or mounted on a weapon, for frontline and search-and-rescue use.",
-  body=[("The need", "At the frontline, a squad cannot see who is moving behind a wall or around a corner. In search and rescue, finding people trapped behind obstacles costs critical time."),
-        ("The approach", "A people-sensing system. Microwave signals and supporting sensors find nearby people, including through barriers, and tell them apart from water-filled objects such as tanks and containers. Each person appears as a single point on a minimap, with signed identity tokens to tell friendly from unidentified. The same sensing core is studied for the mapping drone. Health tracking with wearable vitals is an optional added feature."),
-        ("Current status", "Designed, beyond concept: the architecture, signal-processing chain, data model and interfaces are written. Bench simulation is the next step.")],
-  rm=[("Now", "Define the safety and ethics review, and list the parts for a test rig using physical phantoms."),
-      ("Next", "Bench simulation of the signal chain through to the minimap display, with no people involved."),
-      ("Then", "Lab sensor bring-up on phantoms and obstacles."),
-      ("Later", "Controlled pilot, only after safety and ethics review and both founders' sign-off.")]),
+  body=[("The need", "Vehicles and command posts see the situation through separate tools, and the picture breaks when a link degrades."),
+        ("The approach", "A command dashboard that merges position reports from many sources onto one offline map, and shares compact updates between units over weak links."),
+        ("Where it stands", "The design is detailed. The lab prototype is next.")]),
  dict(id="hfp-x", name="HFP-X", full="Human Flight Platform",
-  dom="Aerospace, transportation", mat="Designed, beyond documentation", done=4,
-  one="A body-worn, jet-powered vertical-lift flight platform for a pilot.",
-  body=[("The aim", "A Nigerian-engineered platform that takes off vertically, hovers, transitions to forward flight, cruises and lands, with independent recovery for defined failures."),
-        ("The approach", "Distributed jet modules, fly-by-wire control, a smart helmet display and emergency recovery, developed through a 34-volume documentation set and a drawing set. An unmanned demonstrator comes first. Human flight comes only after unmanned hover, transition and cruise pass evidence gates."),
-        ("Current status", "The schematics and architecture are designed. Performance values are still to be confirmed, and no hardware is built or flown.")],
-  rm=[("Now", "Close out the requirements and architecture review, and confirm the design values."),
-      ("Next", "Simulation and ground rigs for the subsystems, then the unmanned demonstrator."),
-      ("Then", "Unmanned hover, transition and cruise, passing each evidence gate in turn."),
-      ("Later", "Controlled human flight, only after every gate is passed.")],
-  img=("hfpx-flight-configurations.jpg", "HFP-X drawing showing the platform in hover, transition and horizontal flight, with thrust, weight and lift vectors.", "HFP-X flight configurations: hover, transition and horizontal flight. A design drawing; dimensions are still to be confirmed.", 1500, 938)),
+  dom="Aerospace, transportation", mat="In design", done=4,
+  one="A jet-powered vertical-lift flight platform for a pilot.",
+  body=[("The aim", "A Nigerian-engineered platform that takes off vertically, hovers, moves into forward flight, cruises and lands, with recovery for defined failures."),
+        ("The approach", "Distributed jet modules, fly-by-wire control and emergency recovery. An unmanned demonstrator comes first. Human flight follows only after unmanned flight has passed every evidence gate."),
+        ("Where it stands", "The architecture is designed. No hardware has been built or flown.")],
+  img=_img("hfp-x")),
 ]
 FULL = {p["id"]: p["full"] for p in PROGS}
 
@@ -294,6 +280,14 @@ def card(i, p):
 </article>
 '''
 cards = "".join(card(i, p) for i, p in enumerate(PROGS))
+cards += f'''<article class="pg pg-open rv" style="--i:{len(PROGS)}">
+<div class="pg-txt">
+<p class="pg-m">Open to collaboration</p>
+<h3><a href="contact.html">Build with us</a></h3>
+<p>Pilots, evaluations, research partnerships and new project ideas are all welcome.</p>
+</div>
+</article>
+'''
 
 pages["index.html"] = head(
     "BOLTE: Indigenous defence technology, engineered in Nigeria",
@@ -301,18 +295,18 @@ pages["index.html"] = head(
     "index.html") + f'''<section class="band-navy grid-bg hero">
 <div class="wrap hero-grid">
 <div>
-<h1>Defence technology, engineered in Nigeria.</h1>
+<h1 class="words">Defence technology, engineered in Nigeria.</h1>
 <p class="lede">BOLTE researches, engineers and deploys indigenous technology. We begin with defence and security, and build across aerospace, communications, cybersecurity and systems engineering.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" href="technology.html">Explore our work</a>
 <a class="btn btn-line" href="contact.html">Partner with us</a>
 </div>
-<p class="hero-status">Pre-seed company, incorporation in progress. Our first software prototype is built and awaiting hardware for live testing.</p>
 </div>
 <figure class="sysmap">
+<div class="radar" aria-hidden="true"></div>
 {sysmap()}
 {maplist()}
-<figcaption>Solid outlines are the engineering disciplines we build on. Dashed outlines are sectors we will enter as the company grows.</figcaption>
+<figcaption>Defence and security at the centre, supported by the engineering disciplines we build on.</figcaption>
 </figure>
 </div>
 </section>
@@ -320,31 +314,16 @@ pages["index.html"] = head(
 <section class="band band-pale" id="focus">
 <div class="wrap">
 <div class="sec-head">
-<h2 class="h2 wide">Defence first, built on the disciplines it depends on.</h2>
-<p class="lede">Our rule is simple. If technology can solve an important problem for Nigeria, BOLTE should be able to explore it. We start where the need is greatest.</p>
+<h2 class="h2 wide">Defence first. Built by one team across many disciplines.</h2>
+<p class="lede">We start where the need is greatest: surveillance, secure communications, autonomous and unmanned systems, logistics, protection and cyber resilience. Everything is lawful, locally maintainable and made for authorised users.</p>
 </div>
-{area("Defence and security", "Primary focus", "Legitimate, lawful and locally maintainable technology for authorised users.",
-      ["Surveillance and reconnaissance", "Secure communications", "Robotics and autonomous systems", "Military logistics", "Protective technologies", "Intelligence-support systems", "Cybersecurity and technological resilience", "Aerospace and related technologies"], True, 0)}
-{area("Engineering disciplines", "What we build with", "One multidisciplinary team, so a system is designed as a whole.",
-      ["Aerospace", "Telecommunications and RF", "Cybersecurity", "Systems engineering", "Robotics and automation", "Computing and AI"], False, 1)}
-{area("Sectors on the roadmap", "Beyond defence", "The same engineering applied to other national problems as the company grows.",
-      ["Agriculture", "Healthcare", "Education technology", "Financial technology", "Energy", "Transportation", "Environmental technology", "Industrial technology"], False, 2)}
 </div>
 </section>
 
 <section class="band band-deep" id="mission">
 <div class="wrap">
 <p class="statement rv">A technologically independent Nigeria and, ultimately, a technologically independent Africa.</p>
-<div class="cols2 mm">
-<div class="rv" style="--i:1">
-<h3>Our mission</h3>
-<p class="lede">To research, engineer, develop and deploy indigenous technologies that strengthen Nigeria's technological foundation, with defence and security as our primary focus.</p>
-</div>
-<div class="rv" style="--i:2">
-<h3>Our philosophy</h3>
-<p class="lede">All problems are solved when you put things together. Ideas, people, knowledge, resources and technology make progress only when they are combined.</p>
-</div>
-</div>
+<p class="lede rv" style="--i:1;margin-top:28px">All problems are solved when you put things together: ideas, people, knowledge, resources and technology.</p>
 </div>
 </section>
 
@@ -352,21 +331,21 @@ pages["index.html"] = head(
 <div class="wrap">
 <div class="sec-head">
 <h2 class="h2 wide">The BOLTE model: from a Nigerian need to real impact.</h2>
-<p class="lede">Every programme follows the same path. We widen the loop over time, from Nigerian solutions to African capability, and on to African technological independence.</p>
+<p class="lede">Every project follows the same path, from a Nigerian need to measured impact.</p>
 </div>
 {model()}
 </div>
 </section>
 
-<section class="band band-pale" id="programmes">
+<section class="band band-pale" id="projects">
 <div class="wrap">
 <div class="sec-head">
-<h2 class="h2 wide">Six programmes across our areas of work.</h2>
-<p class="lede">Each one states its real maturity. We build a programme only when the one before it has earned the next step.</p>
+<h2 class="h2 wide">Our projects across multiple disciplines.</h2>
+<p class="lede">Each project states its real maturity. Nothing is called proven until it has been tested.</p>
 </div>
 <div class="progs">
 {cards}</div>
-<p style="margin-top:36px"><a class="link" href="technology.html">See all programmes in detail</a></p>
+<p style="margin-top:36px"><a class="link" href="technology.html">See every project in detail</a></p>
 </div>
 </section>
 
@@ -376,9 +355,9 @@ pages["index.html"] = head(
 <h2 class="h2 wide">Built to be trusted by the people who deploy it.</h2>
 </div>
 <div class="cols3">
-<div class="rv"><h3>Lawful users only</h3><p>We build for authorised, lawful users and comply with Nigerian law and export controls. Both founders approve every security partnership.</p></div>
+<div class="rv"><h3>Lawful users only</h3><p>We build for authorised, lawful users and comply with Nigerian law and export controls.</p></div>
 <div class="rv" style="--i:1"><h3>People make the decisions</h3><p>Our systems inform operators. A human decision-maker stays in the loop for every operational judgement.</p></div>
-<div class="rv" style="--i:2"><h3>Evidence before claims</h3><p>We state each programme's real maturity and test before we deploy. If it has not been proven, we do not say it has.</p></div>
+<div class="rv" style="--i:2"><h3>Evidence before claims</h3><p>We state each project's real maturity and test before we deploy. If it has not been proven, we do not say it has.</p></div>
 </div>
 </div>
 </section>
@@ -403,63 +382,50 @@ for p in PROGS:
 <div class="pst">
 <div><h4>Progress through the BOLTE model</h4>{tracker(p["done"])}</div>
 {figure(p)}
-<div><h4>Roadmap</h4>{roadmap(p)}</div>
 </div>
 </details>
 '''
 
 rules = [("Nigerian fit", "Designed around power, connectivity, climate and the engineers who will maintain it."),
-         ("Honest maturity", "Each programme states its technology readiness level. A concept is labelled a concept."),
+         ("Honest maturity", "Each project states its real maturity. A concept is labelled a concept."),
          ("Standards named, not claimed", "We design against recognised standards and never claim a certification we do not hold."),
          ("Safety before deployment", "Testing and documentation come first. Anything involving people goes through safety and ethics review."),
-         ("Cost and maintainability", "Commodity hardware, permissive licences, and software that Nigerian engineers can support."),
-         ("Gated growth", "Concepts stay on paper until the first prototype has its trial report and we have reviewed our resources.")]
+         ("Built to be maintained here", "Commodity hardware and software that Nigerian engineers can support.")]
 rules_html = "".join(f'<li class="rv" style="--i:{i%2}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(rules))
 
 pages["technology.html"] = head(
     "Technology | BOLTE",
-    "BOLTE's six programmes across aerospace, communications, cybersecurity, defence logistics and sensing, each with its real maturity stated.",
+    "BOLTE's projects across aerospace, sensing, communications, cybersecurity, life sciences and defence logistics, each with its real maturity stated.",
     "technology.html") + page_head(
-    "Six programmes, one engineering discipline.",
-    "From a working software prototype to long-horizon research, each programme states what it addresses, where it stands and where it goes next.") + f'''
+    "Our projects across multiple disciplines.",
+    "From a working software prototype to long-horizon research, each project states what it addresses and where it stands.") + f'''
 <section class="band band-pale">
 <div class="wrap">
-<div class="pd-head" aria-hidden="true"><span>Programme</span><span>What it does</span><span>Maturity</span><span>Domain</span></div>
+<div class="pd-head" aria-hidden="true"><span>Project</span><span>What it does</span><span>Maturity</span><span>Domain</span></div>
 <div class="pds">
 {details}</div>
-<p class="small" style="margin-top:22px">Select a programme to see its progress through the BOLTE model and its roadmap.</p>
+<p class="small" style="margin-top:22px">Select a project to see its progress through the BOLTE model.</p>
 </div>
 </section>
 
 <section class="band band-white">
 <div class="wrap">
 <div class="sec-head">
-<h2 class="h2 wide">Rules every programme follows.</h2>
+<h2 class="h2 wide">Rules every project follows.</h2>
 </div>
 <ul class="principles">{rules_html}</ul>
 </div>
 </section>
 
-<section class="band band-navy grid-bg">
-<div class="wrap">
-<div class="sec-head"><h2 class="h2 wide">Where we are going.</h2></div>
-<div class="path">
-<div class="now rv"><h3>Prove</h3><div class="when">Now</div><p>Demonstrate our first software prototype, secure the hardware for live testing, and put governance in place.</p></div>
-<div class="rv" style="--i:1"><h3>Validate</h3><div class="when">Next</div><p>Live-signal testing and a field trial, a published trial report and a second use case.</p></div>
-<div class="rv" style="--i:2"><h3>Build capability</h3><div class="when">Following</div><p>Prototyping facility, manufacturing partner, incorporation, IP filings and a first pilot.</p></div>
-<div class="rv" style="--i:3"><h3>Scale</h3><div class="when">Longer term</div><p>National deployment and partnerships with universities, industry and government.</p></div>
-</div>
-</div>
-</section>
-''' + cta("Want to evaluate or support a programme?",
+''' + cta("Want to evaluate or support a project?",
           "We welcome pilot sites, technical reviewers and research partners.",
-          "Start a conversation", "Programme%20enquiry") + FOOT
+          "Start a conversation", "Project%20enquiry") + FOOT
 
 # ------------------------------------------------------------------ company
 goals = [("Indigenous defence and security technology", "Build Nigeria's capacity to research, design, develop and sustain it. This is our primary goal."),
          ("Strengthen the technology backbone", "Engineering capability, research infrastructure, prototyping, manufacturing and software, so Nigeria moves from consuming technology to creating it."),
          ("Turn ideas into inventions", "Find important problems, research, prototype, test and improve until there is a viable product or system."),
-         ("Develop Nigerian technological talent", "A community of scientists, engineers, programmers, researchers, designers and inventors, with room to learn, build and commercialise."),
+         ("Develop Nigerian technological talent", "A community of scientists, engineers, projectrs, researchers, designers and inventors, with room to learn, build and commercialise."),
          ("Advance technology across strategic sectors", "Defence, agriculture, energy, healthcare, transportation, robotics, communications, computing and AI, aerospace, environmental and industrial technology."),
          ("Build a research and innovation ecosystem", "Connect universities, researchers, engineers, industry, government and investors, so ideas do not die in labs and notebooks."),
          ("Build technologies for Nigeria, not only import them", "Design around Nigerian environment, resources, infrastructure, economics and security, rather than copying foreign systems.")]
@@ -469,14 +435,13 @@ values = [("Sovereignty by capability", "We build, not only buy. Independence co
           ("Multidisciplinary building", "Aerospace, radio, software and security progress faster when one team builds them as one system."),
           ("Honest engineering", "We admit limits, risks and maturity, and we publish what we can prove."),
           ("Local maintainability", "Everything is designed so that Nigerian engineers can support it, with local parts and local knowledge."),
-          ("Talent multiplication", "We train and mentor young engineers and researchers, so every programme grows the people who can build the next one.")]
+          ("Talent multiplication", "We train and mentor young engineers and researchers, so every project grows the people who can build the next one.")]
 values_html = "".join(f'<li class="rv" style="--i:{i%2}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(values))
 
 ethics = [("Lawful and legitimate users only", "We comply with Nigerian law and export controls."),
           ("A defensive posture", "Defence and situational awareness. No technology that enables indiscriminate harm."),
           ("A human in the loop", "Operational judgements stay with a person. Our alerts are advisory."),
-          ("Safety first", "Testing discipline and documentation come before any deployment."),
-          ("Two signatures for partnerships", "Any partnership with a security institution needs written approval from both co-founders.")]
+          ("Safety first", "Testing discipline and documentation come before any deployment.")]
 ethics_html = "".join(f'<li class="rv" style="--i:{i%2}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(ethics))
 
 pages["company.html"] = head(
@@ -487,10 +452,9 @@ pages["company.html"] = head(
     "BOLTE is a research, engineering and technology company focused on indigenous defence and security technology, and on building the capability that technological independence depends on.") + f'''
 <section class="band band-pale">
 <div class="wrap">
-<div class="cols3 vma">
+<div class="cols2 vma">
 <div class="rv"><h3>Vision</h3><p class="lede">A technologically independent Nigeria and, ultimately, a technologically independent Africa. A country able to research, develop, manufacture and sustain the technologies essential to its security, prosperity and development.</p></div>
 <div class="rv" style="--i:1"><h3>Mission</h3><p class="lede">To research, engineer, develop and deploy indigenous technologies that strengthen Nigeria's technological foundation, with defence and security as our primary focus, and to develop solutions across other strategic sectors.</p></div>
-<div class="rv" style="--i:2"><h3>Aim</h3><p class="lede">To strengthen Nigeria's technological self-reliance through indigenous research, engineering, invention and development, creating the foundation for African technological independence.</p></div>
 </div>
 </div>
 </section>
@@ -499,7 +463,6 @@ pages["company.html"] = head(
 <div class="wrap">
 <div class="sec-head">
 <h2 class="h2 wide">Seven goals guide everything we build.</h2>
-<p class="lede">The goals are durable. Our objectives and roadmap change as we learn.</p>
 </div>
 <ol class="goals">{goals_html}</ol>
 </div>
@@ -508,7 +471,7 @@ pages["company.html"] = head(
 <section class="band band-deep">
 <div class="wrap">
 <p class="statement rv">All problems are solved when you put things together.</p>
-<p class="lede rv" style="--i:1;margin-top:28px">Africa's challenges cannot be solved by one discipline, one institution or one person. Progress comes from bringing ideas, people, knowledge, resources and technology together. This is the principle behind how we hire, how we build and who we partner with.</p>
+<p class="lede rv" style="--i:1;margin-top:28px">Africa's challenges cannot be solved by one discipline, one institution or one person. Progress comes from bringing ideas, people, knowledge, resources and technology together.</p>
 </div>
 </section>
 
@@ -523,7 +486,6 @@ pages["company.html"] = head(
 <div class="wrap">
 <div class="sec-head">
 <h2 class="h2 wide">Ethics guardrails for our defence work.</h2>
-<p class="lede">These are commitments, and both founders are bound by them.</p>
 </div>
 <ul class="principles">{ethics_html}</ul>
 </div>
@@ -546,7 +508,7 @@ core_html = "".join(pcard(*t, i) for i, t in enumerate(TEAM_CORE))
 
 pages["team.html"] = head(
     "Team | BOLTE",
-    "The people building BOLTE: two co-founders and a multidisciplinary engineering team, with an advisory board being appointed.",
+    "The people building BOLTE: two co-founders and a multidisciplinary engineering team.",
     "team.html") + page_head(
     "The people building BOLTE.",
     "A small, multidisciplinary team of engineers, researchers and designers, led by two co-founders.") + f'''
@@ -559,19 +521,6 @@ pages["team.html"] = head(
 </div>
 </section>
 
-<section class="band band-navy grid-bg">
-<div class="wrap">
-<div class="sec-head">
-<h2 class="h2 wide">Advisory board, being appointed.</h2>
-<p class="lede">We are bringing in three independent advisers to strengthen how we plan, govern and engage with the defence sector. These seats are not yet filled, and we will name advisers once they have joined.</p>
-</div>
-<div class="advisers">
-<div class="adviser rv"><h3>Business and finance</h3><p>Strategy, financial planning, fundraising and commercial terms.</p><p class="state">Seat open</p></div>
-<div class="adviser rv" style="--i:1"><h3>Legal</h3><p>Corporate structure, intellectual property, contracts and regulatory compliance.</p><p class="state">Seat open</p></div>
-<div class="adviser rv" style="--i:2"><h3>Defence and security</h3><p>Operational requirements, procurement pathways and responsible engagement with the sector.</p><p class="state">Seat open</p></div>
-</div>
-</div>
-</section>
 ''' + cta("Interested in joining or advising?",
           "We are looking for engineers, researchers and experienced advisers who share this mission.",
           "Get in touch", "Joining%20BOLTE") + FOOT
@@ -588,11 +537,10 @@ pages["contact.html"] = head(
 <div>
 <h2 class="h2">Write to BOLTE.</h2>
 <p><a class="mail-big" href="mailto:{EMAIL}">{EMAIL}</a></p>
-<p class="small" style="margin-top:18px">The inbox is monitored by the co-founders.</p>
 <div class="notice"><strong>Please do not email</strong> classified or sensitive material, unpublished inventions or personal identity documents. We will arrange a secure channel when it is needed.</div>
 </div>
 <ul class="enq">
-<li><strong>Pilots and evaluations</strong><span>Test our prototype at your site or review it technically.</span></li>
+<li><strong>Pilots and evaluations</strong><span>Test our work at your site or review it technically.</span></li>
 <li><strong>Institutional partnerships</strong><span>Government, security and aviation bodies, and authorised end users.</span></li>
 <li><strong>Research collaboration</strong><span>Universities, laboratories and research groups.</span></li>
 <li><strong>Investors and advisers</strong><span>Introductions for funding and advisory roles.</span></li>
@@ -629,7 +577,7 @@ pages["legal.html"] = head(
 <h2>Company status</h2>
 <p>BOLTE is being incorporated in Nigeria. Until registration is complete, this website describes the work of its founders and team.</p>
 <h2>About our technology</h2>
-<p>Descriptions of products reflect their current development stage. Prototypes, concepts and programmes are not commercial offers and carry no warranty. Nothing on this site discloses export-controlled or restricted technical information.</p>
+<p>Descriptions of products reflect their current development stage. Prototypes, concepts and projects are not commercial offers and carry no warranty. Nothing on this site discloses export-controlled or restricted technical information.</p>
 <h2>Copyright and trademarks</h2>
 <p>The BOLTE name, logo and site content belong to BOLTE. Please ask before reproducing them.</p>
 </div>

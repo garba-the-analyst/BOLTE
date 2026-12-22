@@ -1,4 +1,4 @@
-# TBR-HS — Product Brief (Designed, beyond concept)
+# ARGUS — Product Brief (Designed, beyond concept)
 
 Source: [tbr-hs](https://github.com/garba-the-analyst/tbr-hs) repo (planning pack: `ARCHITECTURE` + `DATABASE` + `API` + `ROADMAP` + `RISKS`). Design complete (architecture, signal chain, data model, interfaces); no code yet.
 

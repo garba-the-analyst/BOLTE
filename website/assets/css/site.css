@@ -423,3 +423,27 @@ html.js .pc.rv{transform:none}
   .sm-list li{opacity:1!important;animation:none!important}
   .sm-core-l{animation:none!important}
 }
+
+/* v5: hero radar sweep, headline word reveal, project card lift. Transform and opacity only. */
+.hero{position:relative}
+.hero .hero-grid{position:relative;z-index:1}
+.sysmap{position:relative}
+.sysmap>svg,.sysmap>.sm-list,.sysmap>figcaption{position:relative;z-index:1}
+.radar{position:absolute;left:50%;top:46%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
+  background:repeating-radial-gradient(circle,transparent 0 78px,rgba(104,176,255,.12) 79px 80px);opacity:.9}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(46,134,222,0) 0deg,rgba(46,134,222,0) 300deg,rgba(104,176,255,.16) 358deg,rgba(159,208,255,.38) 360deg);
+  animation:sweep 11s linear infinite;will-change:transform}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(min-width:1100px){.progs{grid-template-columns:repeat(4,1fr)}}
+.pg-open{background:#0A1428}.pg-open p{color:#c3d1e4}.pg-open h3 a{color:#fff}.pg-open .pg-m{color:#68b0ff}
+.js .words .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+.js .words.go .w{opacity:1;transform:none}
+.pg{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.pg:hover{transform:translateY(-4px)}
+@media(max-width:860px){.radar{width:120%;opacity:.5}}
+@media(prefers-reduced-motion:reduce){
+  .radar::before{animation:none}
+  .js .words .w{opacity:1;transform:none;transition:none}
+  .pg:hover{transform:none}
+}

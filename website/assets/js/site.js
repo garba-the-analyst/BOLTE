@@ -19,6 +19,15 @@
     });
   }
 
+
+  var wh = document.querySelector(".words");
+  if (wh) {
+    var parts = wh.textContent.trim().split(/\s+/);
+    wh.setAttribute("aria-label", wh.textContent.trim());
+    wh.innerHTML = parts.map(function (w, i) { return '<span class="w" aria-hidden="true" style="--i:' + i + '">' + w + "</span>"; }).join(" ");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { wh.classList.add("go"); }); });
+  }
+
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });

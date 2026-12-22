@@ -23,7 +23,7 @@ Consolidates each project repo's planning docs (`SPEC` + `ARCHITECTURE` + `API`,
 - **Functions:** ingest ADS-B/UAV-coords/RF-bearings/GPS tracks → normalize to TrackReport → associate/track/coast → geofence/proximity/silence/SOS events → offline MBTiles map → compressed protobuf UDP delta mesh sync → export snapshot.
 - **Offline:** MBTiles on device, store-and-forward, idempotent sequenced deltas.
 
-## TBR-HS — Designed (beyond concept), safety-gated
+## ARGUS — Designed (beyond concept), safety-gated
 - **What it is:** a people-sensing system that finds nearby people, including through barriers, tells them apart from water-filled objects, and shows each as a single point on a minimap (worn on the arm or mounted on a weapon). Friendlies show via signed tags; everyone else is unidentified. Uses: frontline situational awareness and search and rescue. Health tracking is an optional added feature.
 - **Users:** squad, rescue teams, medic (advisory only, human decides).
 - **Functions:** BLE/UWB ingest → Butterworth + FFT DSP → vitals scores (STABLE/WATCH/URGENT + confidence) + radar motion verdicts (NO_MOTION/POSSIBLE/MOTION + arc/SNR) → Ed25519 IFF friend/unknown → 60–180° HUD + encrypted alert log + bench replay.
