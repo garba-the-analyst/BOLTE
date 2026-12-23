@@ -447,3 +447,5 @@ html.js .pc.rv{transform:none}
   .js .words .w{opacity:1;transform:none;transition:none}
   .pg:hover{transform:none}
 }
+
+.flag-priv{background:transparent;color:#2E86DE;border:1px solid #2E86DE}

@@ -191,7 +191,7 @@ def tracker(done):
         out.append(f'<li class="{c}"><i></i>{n}</li>')
     return '<ol class="trk" aria-label="Progress through the BOLTE model">' + "".join(out) + '</ol>'
 
-IMGS = {'aeropulse-ng': ('aeropulse-scope.jpg', 'Tactical picture screen from the AeroPulse-NG software prototype: a radar display with aircraft tracks, alerts and a live source panel.', 'The AeroPulse-NG tactical picture, from the software prototype running on simulated signals.', 1200, 771), 'hfp-x': ('hfpx-flight-configurations.jpg', 'HFP-X drawing showing the platform in hover, transition and horizontal flight, with thrust, weight and lift vectors.', 'HFP-X flight configurations: hover, transition and horizontal flight. A design drawing; dimensions are still to be confirmed.', 1500, 938)}
+IMGS = {'aeropulse-ng': ('aeropulse-scope.jpg', 'The AeroPulse-NG tactical radar canvas: aircraft tracks on range rings, a status bar for each data source, tactical controls, intercept guidance and a conflict alert.', 'The AeroPulse-NG tactical radar canvas, from the software prototype.', 1400, 860), 'hfp-x': ('hfpx-flight-configurations.jpg', 'HFP-X drawing showing the platform in hover, transition and horizontal flight, with thrust, weight and lift vectors.', 'HFP-X flight configurations: hover, transition and horizontal flight. A design drawing; dimensions are still to be confirmed.', 1500, 938)}
 
 def _img(i): return IMGS[i]
 PROGS = [
@@ -238,6 +238,12 @@ PROGS = [
   body=[("The need", "Vehicles and command posts see the situation through separate tools, and the picture breaks when a link degrades."),
         ("The approach", "A command dashboard that merges position reports from many sources onto one offline map, and shares compact updates between units over weak links."),
         ("Where it stands", "The design is detailed. The lab prototype is next.")]),
+ dict(id="uranus", name="URANUS", full="BOLTE's in-house AI", tag="Proprietary, BOLTE only",
+  dom="Computing and AI", mat="In design", done=3,
+  one="A private AI built and run by BOLTE, for BOLTE's own engineering work.",
+  body=[("The need", "BOLTE's engineers work across aerospace, radio, software and security. A private AI that learns from that work shortens the path from question to answer."),
+        ("The approach", "An AI system built and operated by BOLTE, on BOLTE's own infrastructure, for BOLTE's staff and systems. It assists engineers. People make the decisions."),
+        ("Where it stands", "The design is written. URANUS is proprietary and is not offered to outside parties.")]),
  dict(id="hfp-x", name="HFP-X", full="Human Flight Platform",
   dom="Aerospace, transportation", mat="In design", done=4,
   one="A jet-powered vertical-lift flight platform for a pilot.",
@@ -262,7 +268,7 @@ pages = {}
 # ------------------------------------------------------------------ index
 def card(i, p):
     fl = p.get("flagship")
-    badge = '<span class="flag">Flagship</span>' if fl else ""
+    badge = '<span class="flag">Flagship</span>' if fl else (f'<span class="flag flag-priv">{p["tag"]}</span>' if p.get("tag") else "")
     pic = ""
     if fl and "img" in p:
         f, alt, cap, w, h = p["img"]
@@ -280,14 +286,7 @@ def card(i, p):
 </article>
 '''
 cards = "".join(card(i, p) for i, p in enumerate(PROGS))
-cards += f'''<article class="pg pg-open rv" style="--i:{len(PROGS)}">
-<div class="pg-txt">
-<p class="pg-m">Open to collaboration</p>
-<h3><a href="contact.html">Build with us</a></h3>
-<p>Pilots, evaluations, research partnerships and new project ideas are all welcome.</p>
-</div>
-</article>
-'''
+
 
 pages["index.html"] = head(
     "BOLTE: Indigenous defence technology, engineered in Nigeria",
@@ -369,7 +368,7 @@ pages["index.html"] = head(
 details = ""
 for p in PROGS:
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["body"])
-    badge = '<span class="flag">Flagship</span>' if p.get("flagship") else ""
+    badge = '<span class="flag">Flagship</span>' if p.get("flagship") else (f'<span class="flag flag-priv">{p["tag"]}</span>' if p.get("tag") else "")
     op = " open" if p.get("flagship") else ""
     details += f'''<details class="pd" id="{p["id"]}"{op}>
 <summary>
