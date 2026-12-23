@@ -32,14 +32,16 @@ def sysmap():
     W, H, cx, cy = 860, 700, 430, 350
     inner = [("Systems engineering", -90), ("Aerospace", -30), ("Cybersecurity", 30),
              ("Robotics and autonomy", 90), ("Computing and AI", 150), ("Telecom and RF", 210)]
-    outer = []
+    outer = [("Agriculture", -60), ("Healthcare", 0), ("Energy", 60),
+             ("Transportation", 120), ("Education tech", 180), ("Financial tech", 240)]
     R, RX, RY = 180, 335, 300
     def cw(t): return round(len(t) * 10.6 + 32)
     s = []
-    s.append(f'<svg class="sm-svg" viewBox="150 110 560 480" role="img" aria-labelledby="sm-t sm-d" xmlns="http://www.w3.org/2000/svg">')
+    s.append(f'<svg class="sm-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="sm-t sm-d" xmlns="http://www.w3.org/2000/svg">')
     s.append('<title id="sm-t">BOLTE capability map</title>')
     s.append('<desc id="sm-d">Defence and security sits at the centre. Around it are six engineering disciplines: systems engineering, aerospace, cybersecurity, robotics and autonomy, computing and AI, and telecommunications and RF. An outer dashed ring shows sectors on the roadmap: agriculture, healthcare, energy, transportation, education technology and financial technology.</desc>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#68b0ff" stroke-opacity=".3"/>')
+    s.append(f'<ellipse class="sm-ring" cx="{cx}" cy="{cy}" rx="{RX}" ry="{RY}" fill="none" stroke="#a9bdd8" stroke-opacity=".5" stroke-dasharray="3 7" style="--d:1.5s"/>')
     pos = []
     for i, (t, a) in enumerate(inner):
         r = math.radians(a)
@@ -70,10 +72,19 @@ def maplist():
 <p class="sm-core-l">Defence and security</p>
 <p class="sm-l-h">Engineering disciplines</p>
 <ul><li style="--i:0">Systems engineering</li><li style="--i:1">Aerospace</li><li style="--i:2">Cybersecurity</li><li style="--i:3">Robotics and autonomy</li><li style="--i:4">Computing and AI</li><li style="--i:5">Telecom and RF</li></ul>
+<p class="sm-l-h">Sectors on the roadmap</p>
+<ul class="dashed"><li style="--i:6">Agriculture</li><li style="--i:7">Healthcare</li><li style="--i:8">Energy</li><li style="--i:9">Transportation</li><li style="--i:10">Education tech</li><li style="--i:11">Financial tech</li></ul>
 </div>'''
 
 # ------------------------------------------------------------------ shared chrome
-NAV = [("technology.html", "Technology"), ("company.html", "Company"), ("team.html", "Team"), ("guild.html", "Guild"), ("contact.html", "Contact")]
+GUILD_WHATSAPP = ""  # paste the BOLTE Guild WhatsApp community invite link here
+
+def wa_block():
+    if not GUILD_WHATSAPP:
+        return ""
+    return f'<div class="gf-wa"><h3>Already a member?</h3><p>Join the BOLTE Guild community on WhatsApp to meet other members and hear about new projects.</p><a class="btn btn-primary" href="{GUILD_WHATSAPP}" rel="noopener" target="_blank">Join the WhatsApp community</a></div>'
+
+NAV = [("technology.html", "Technology"), ("company.html", "Company"), ("team.html", "Team"), ("contact.html", "Contact")]
 
 def head(title, desc, page):
     cur = ' aria-current="page"'
@@ -128,7 +139,6 @@ FOOT = f'''</main>
 <li><a href="technology.html">Technology</a></li>
 <li><a href="company.html">Company</a></li>
 <li><a href="team.html">Team</a></li>
-<li><a href="guild.html">Guild</a></li>
 <li><a href="contact.html">Contact</a></li>
 </ul>
 </div>
@@ -306,7 +316,7 @@ pages["index.html"] = head(
 <div class="radar" aria-hidden="true"></div>
 {sysmap()}
 {maplist()}
-<figcaption>Defence and security at the centre, supported by the engineering disciplines we build on.</figcaption>
+<figcaption>Solid outlines are the engineering disciplines we build on. Dashed outlines are sectors we will enter as the company grows.</figcaption>
 </figure>
 </div>
 </section>
@@ -314,16 +324,31 @@ pages["index.html"] = head(
 <section class="band band-pale" id="focus">
 <div class="wrap">
 <div class="sec-head">
-<h2 class="h2 wide">Defence first. Built by one team across many disciplines.</h2>
-<p class="lede">We start where the need is greatest: surveillance, secure communications, autonomous and unmanned systems, logistics, protection and cyber resilience. Everything is lawful, locally maintainable and made for authorised users.</p>
+<h2 class="h2 wide">Defence first, built on the disciplines it depends on.</h2>
+<p class="lede">Our rule is simple. If technology can solve an important problem for Nigeria, BOLTE should be able to explore it. We start where the need is greatest.</p>
 </div>
+{area("Defence and security", "Primary focus", "Legitimate, lawful and locally maintainable technology for authorised users.",
+      ["Surveillance and reconnaissance", "Secure communications", "Robotics and autonomous systems", "Military logistics", "Protective technologies", "Intelligence-support systems", "Cybersecurity and technological resilience", "Aerospace and related technologies"], True, 0)}
+{area("Engineering disciplines", "What we build with", "One multidisciplinary team, so a system is designed as a whole.",
+      ["Aerospace", "Telecommunications and RF", "Cybersecurity", "Systems engineering", "Robotics and automation", "Computing and AI"], False, 1)}
+{area("Sectors on the roadmap", "Beyond defence", "The same engineering applied to other national problems as the company grows.",
+      ["Agriculture", "Healthcare", "Education technology", "Financial technology", "Energy", "Transportation", "Environmental technology", "Industrial technology"], False, 2)}
 </div>
 </section>
 
 <section class="band band-deep" id="mission">
 <div class="wrap">
 <p class="statement rv">A technologically independent Nigeria and, ultimately, a technologically independent Africa.</p>
-<p class="lede rv" style="--i:1;margin-top:28px">All problems are solved when you put things together: ideas, people, knowledge, resources and technology.</p>
+<div class="cols2 mm">
+<div class="rv" style="--i:1">
+<h3>Our mission</h3>
+<p class="lede">To research, engineer, develop and deploy indigenous technologies that strengthen Nigeria's technological foundation, with defence and security as our primary focus.</p>
+</div>
+<div class="rv" style="--i:2">
+<h3>Our philosophy</h3>
+<p class="lede">All problems are solved when you put things together. Ideas, people, knowledge, resources and technology make progress only when they are combined.</p>
+</div>
+</div>
 </div>
 </section>
 
@@ -615,6 +640,7 @@ pages["guild.html"] = head("Join the BOLTE Guild | BOLTE", "Apply to join the BO
 </section>
 <section class="band band-white">
 <div class="wrap gf-wrap">
+{wa_block()}
 <form class="gf" name="guild-application" method="POST" action="guild-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="guild-application">
 <p class="gf-hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -691,6 +717,7 @@ pages["guild.html"] = head("Join the BOLTE Guild | BOLTE", "Apply to join the BO
 pages["guild-thanks.html"] = head("Application received | BOLTE", "Thank you for applying to the BOLTE Guild.", "guild.html") + page_head("Application received.", "Thank you for applying to the BOLTE Guild.") + f'''<section class="band">
 <div class="wrap">
 <p class="lede">We read every application. If there is a place for you, we will email you at the address you gave. If not now, we will keep your details on file for future projects, and you can ask us to delete them at any time.</p>
+{wa_block()}
 <p style="margin-top:22px"><a class="btn btn-primary" href="index.html">Back to the home page</a> <a class="btn btn-ghost" href="technology.html">See our projects</a></p>
 </div>
 </section>

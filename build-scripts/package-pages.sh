@@ -17,6 +17,6 @@ touch "$OUT/.nojekyll"
 # Source links point at ../forms/ for local preview; rewrite them for the bundle.
 mkdir -p "$OUT/forms" "$OUT/assets/logo-placeholder"
 cp "$ROOT/assets/logo-placeholder/bolte-lockup-dark.png" "$OUT/assets/logo-placeholder/"
-grep -rl '\.\./forms/' "$OUT" --include='*.html' | xargs -r sed -i 's|\.\./forms/|forms/|g'
+grep -rl '\.\./forms/' "$OUT" --include='*.html' | xargs -r sed -i 's|\.\./forms/|forms/|g' || true
 echo "Pages bundle ready: $OUT"
 du -sh "$OUT"
