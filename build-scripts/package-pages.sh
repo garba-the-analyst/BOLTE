@@ -16,7 +16,6 @@ touch "$OUT/.nojekyll"
 # Public questionnaire only (the Stage 1/2 onboarding forms stay private).
 # Source links point at ../forms/ for local preview; rewrite them for the bundle.
 mkdir -p "$OUT/forms" "$OUT/assets/logo-placeholder"
-cp "$ROOT/forms/all-member-questionnaire.html" "$OUT/forms/"
 cp "$ROOT/assets/logo-placeholder/bolte-lockup-dark.png" "$OUT/assets/logo-placeholder/"
 grep -rl '\.\./forms/' "$OUT" --include='*.html' | xargs -r sed -i 's|\.\./forms/|forms/|g'
 echo "Pages bundle ready: $OUT"

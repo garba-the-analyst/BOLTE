@@ -449,3 +449,32 @@ html.js .pc.rv{transform:none}
 }
 
 .flag-priv{background:transparent;color:#2E86DE;border:1px solid #2E86DE}
+
+/* Guild application form */
+.gf-intro h3{margin-bottom:8px}.gf-intro p{color:var(--steel)}
+.gf-wrap{max-width:860px}
+.gf-s{border:0;border-top:1px solid #d5dde7;margin:0;padding:30px 0 6px}
+.gf-s[hidden]{display:none}
+.gf-s legend{font-family:var(--head);font-weight:700;font-size:21px;padding:0 0 14px;color:var(--navy)}
+.gf-h{color:var(--steel);font-size:15px;margin:0 0 12px}
+.gf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gf-f{display:block;margin:0 0 18px}
+.gf-f>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--navy)}
+.gf input[type=text],.gf input[type=email],.gf input[type=tel],.gf select,.gf textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #b9c5d3;border-radius:3px;background:#fff;color:#0A1428}
+.gf textarea{resize:vertical}
+.gf input:focus,.gf select:focus,.gf textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.gf-checks{display:grid;gap:8px 18px;margin:0 0 18px}
+.gf-checks.c2{grid-template-columns:1fr 1fr}.gf-checks.c3{grid-template-columns:repeat(3,1fr)}
+.gf-ck{display:flex;gap:10px;align-items:flex-start;font-size:16px;cursor:pointer}
+.gf-ck input{margin-top:5px;width:18px;height:18px;accent-color:#2E86DE;flex:none}
+.gf-solo{margin:0 0 14px}
+.gf-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.gf-track{position:relative;display:block;cursor:pointer}
+.gf-track input{position:absolute;opacity:0}
+.gf-track span{display:block;height:100%;padding:18px;border:1px solid #b9c5d3;border-radius:3px;background:#fff;color:var(--steel);font-size:15px;transition:border-color .2s,box-shadow .2s}
+.gf-track b{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
+.gf-track input:checked+span{border-color:#2E86DE;box-shadow:0 0 0 2px #2E86DE inset}
+.gf-track input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.gf-send{margin-top:24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.gf-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+@media(max-width:700px){.gf-row,.gf-tracks,.gf-checks.c2,.gf-checks.c3{grid-template-columns:1fr}}

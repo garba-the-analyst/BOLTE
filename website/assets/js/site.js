@@ -28,6 +28,21 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { wh.classList.add("go"); }); });
   }
 
+  var gf = document.querySelector(".gf");
+  if (gf) {
+    var secs = gf.querySelectorAll("[data-for]");
+    var apply = function () {
+      var t = gf.querySelector('input[name="track"]:checked');
+      secs.forEach(function (sec) {
+        var on = !t ? false : sec.getAttribute("data-for").split(" ").indexOf(t.value) > -1;
+        sec.hidden = !on;
+        sec.disabled = !on;
+      });
+    };
+    gf.querySelectorAll('input[name="track"]').forEach(function (r) { r.addEventListener("change", apply); });
+    apply();
+  }
+
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });

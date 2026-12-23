@@ -25,3 +25,13 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[redirects]]
+  from = "/forms/all-member-questionnaire"
+  to = "/guild.html"
+  status = 301
+
+[[redirects]]
+  from = "/forms/all-member-questionnaire.html"
+  to = "/guild.html"
+  status = 301
