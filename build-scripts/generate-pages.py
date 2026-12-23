@@ -2,6 +2,9 @@
 """BOLTE website generator (v4.2). Writes the static pages into a website/ folder.
 Usage: python3 build-scripts/generate-pages.py website [site_url]
 Edit copy and structure here, then regenerate. Styles live in assets/css/site.css."""
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from guild_form import guild_form
 import math, sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
@@ -202,7 +205,7 @@ def tracker(done):
         out.append(f'<li class="{c}"><i></i>{n}</li>')
     return '<ol class="trk" aria-label="Progress through the BOLTE model">' + "".join(out) + '</ol>'
 
-IMGS = {'aeropulse-ng': ('aeropulse-scope.jpg', 'The AeroPulse-NG tactical radar canvas: aircraft tracks on range rings, a status bar for each data source, tactical controls, intercept guidance and a conflict alert.', 'The AeroPulse-NG tactical radar canvas, from the software prototype.', 1400, 860), 'hfp-x': ('hfpx-flight-configurations.jpg', 'HFP-X drawing showing the platform in hover, transition and horizontal flight, with thrust, weight and lift vectors.', 'HFP-X flight configurations: hover, transition and horizontal flight. A design drawing; dimensions are still to be confirmed.', 1500, 938)}
+IMGS = {'aeropulse-ng': ('aeropulse-radar-canvas.jpg', 'The AeroPulse-NG tactical radar canvas: aircraft tracks on range rings, a status bar for each data source, tactical controls, intercept guidance and a conflict alert.', 'The AeroPulse-NG tactical radar canvas, from the software prototype.', 1400, 860), 'hfp-x': ('hfpx-flight-configurations.jpg', 'HFP-X drawing showing the platform in hover, transition and horizontal flight, with thrust, weight and lift vectors.', 'HFP-X flight configurations: hover, transition and horizontal flight. A design drawing; dimensions are still to be confirmed.', 1500, 938)}
 
 def _img(i): return IMGS[i]
 PROGS = [
@@ -638,80 +641,13 @@ pages["guild.html"] = head("Join the BOLTE Guild | BOLTE", "Apply to join the BO
 </div>
 </div>
 </section>
-<section class="band band-white">
-<div class="wrap gf-wrap">
-{wa_block()}
-<form class="gf" name="guild-application" method="POST" action="guild-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="guild-application">
-<p class="gf-hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-
-<fieldset class="gf-s">
-<legend>About you</legend>
-<div class="gf-row">{_inp("name","Full name","text",True,"",'name')}{_inp("email","Email","email",True,"",'email')}</div>
-<div class="gf-row">{_inp("phone","Phone or WhatsApp (optional)","tel",False,"",'tel')}{_inp("location","City and country","text",True,"For example, Minna, Nigeria","address-level2")}</div>
-<div class="gf-row">{_inp("occupation","Current role or course of study","text",True,"For example, final-year electrical engineering student")}{_inp("links","Links to your work (optional)","text",False,"LinkedIn, GitHub, portfolio or papers")}</div>
-</fieldset>
-
-<fieldset class="gf-s">
-<legend>How would you like to take part?</legend>
-<div class="gf-tracks">
-<label class="gf-track"><input type="radio" name="track" value="contributor" required><span><b>Join a project</b>Contribute your skills to one or more BOLTE projects.</span></label>
-<label class="gf-track"><input type="radio" name="track" value="volunteer"><span><b>Volunteer or join the community</b>Give time to research, reviews and testing as an enthusiast, student or professional.</span></label>
-<label class="gf-track"><input type="radio" name="track" value="partner"><span><b>Partner with BOLTE</b>Apply on behalf of an organisation.</span></label>
-</div>
-</fieldset>
-
-<fieldset class="gf-s" data-for="contributor volunteer">
-<legend>Projects you are interested in</legend>
-<p class="gf-h">Choose any that interest you. You can change your mind later.</p>
-{_chk("projects", PROJ_OPTS + ["Open to any project"], 2)}
-</fieldset>
-
-<fieldset class="gf-s" data-for="contributor volunteer">
-<legend>Skills and background</legend>
-<p class="gf-h">Tell us what you can do. We use this to match you to work, so be specific.</p>
-{_chk("disciplines", DISC, 2)}
-<div class="gf-row">{_sel("experience","Years of relevant experience",["Student or none","Under 2 years","2 to 5 years","5 to 10 years","More than 10 years"],True)}{_sel("qualification","Highest qualification",["Secondary","Diploma or OND","HND","Bachelor's degree","Master's degree","Doctorate","Professional certification only","Other"],True)}</div>
-<div class="gf-row">{_inp("field","Field of study or practice","text",True,"For example, avionics, microbiology, security operations")}{_inp("institution","Institution or employer","text",False)}</div>
-{_inp("certs","Certifications, licences or professional registrations (optional)","text",False,"For example, COREN, CISSP, PMP")}
-{_inp("tools","Tools, languages and methods you use","text",True,"For example, Python, Rust, MATLAB, SolidWorks, GNU Radio")}
-{_txt("best_work","Describe the piece of work you are proudest of",True,"What you built or found, what you did yourself, and the result.",5)}
-</fieldset>
-
-<fieldset class="gf-s" data-for="contributor volunteer">
-<legend>Time and place</legend>
-<div class="gf-row">{_sel("hours","Hours you can give each week",["1 to 3","4 to 8","9 to 15","More than 15"],True)}{_sel("start","When could you start",["Now","Within a month","In one to three months","Later"],True)}</div>
-<p class="gf-h">How can you work?</p>
-{_chk("mode",["Remotely","In person in Abuja","In person in Minna"],3)}
-<label class="gf-ck gf-solo"><input type="checkbox" name="open_to_roles" value="yes"><span>I would like to be considered for paid BOLTE roles when they open.</span></label>
-</fieldset>
-
-<fieldset class="gf-s" data-for="partner">
-<legend>Your organisation</legend>
-<div class="gf-row">{_inp("org","Organisation name","text",True)}{_sel("org_type","Type of organisation",["University or research institute","Laboratory","Technology company","Defence or security institution","Government agency","Non-profit","Investor or funder","Other"],True)}</div>
-<div class="gf-row">{_inp("org_site","Website","text",False)}{_inp("org_role","Your role there","text",True)}</div>
-<p class="gf-h">What could your organisation offer?</p>
-{_chk("offer",["Laboratory or workshop access","Test site or range","Funding","Data or datasets","Expert advice","Manufacturing","Introductions and policy support","Other"],2)}
-{_txt("collab","What would you like to do with BOLTE",True,"The project or area, and what a first step could look like.",5)}
-</fieldset>
-
-<fieldset class="gf-s">
-<legend>Why BOLTE</legend>
-{_txt("why","Why do you want to take part",True,"Tell us in a few sentences.",4)}
-{_sel("heard","How did you hear about us",["A BOLTE member","Social media","A university or event","Search","Other"],False)}
-</fieldset>
-
-<fieldset class="gf-s">
-<legend>Before you send</legend>
-<label class="gf-ck gf-solo"><input type="checkbox" name="consent_data" value="yes" required><span>I agree that BOLTE may store and use these answers to review my application and contact me, as described in the <a class="link" href="legal.html">privacy notice</a>. *</span></label>
-<label class="gf-ck gf-solo"><input type="checkbox" name="ack_voluntary" value="yes" required><span>I understand that Guild work is voluntary and unpaid, and gives me no employment, ownership or equity unless BOLTE agrees otherwise in writing. *</span></label>
-<label class="gf-ck gf-solo"><input type="checkbox" name="ack_confid" value="yes" required><span>I will not share classified, restricted or third-party confidential information with BOLTE, and I will keep BOLTE's non-public work private. *</span></label>
-<label class="gf-ck gf-solo"><input type="checkbox" name="ack_true" value="yes" required><span>The information I have given is accurate. *</span></label>
-<div class="gf-send"><button class="btn btn-primary" type="submit">Send application</button><p class="gf-h">We read every application and reply to those we can place. Fields marked * are required.</p></div>
-</fieldset>
-</form>
+<section class="band band-white gc-band">
+<link rel="stylesheet" href="assets/css/guild.css">
+<div class="wrap">
+<div class="rv">{guild_form(GUILD_WHATSAPP)}</div>
 </div>
 </section>
+<script src="assets/js/guild.js" defer></script>
 ''' + FOOT
 
 pages["guild-thanks.html"] = head("Application received | BOLTE", "Thank you for applying to the BOLTE Guild.", "guild.html") + page_head("Application received.", "Thank you for applying to the BOLTE Guild.") + f'''<section class="band">
