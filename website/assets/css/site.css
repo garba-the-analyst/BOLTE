@@ -479,3 +479,34 @@ html.js .pc.rv{transform:none}
 .gf-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 @media(max-width:700px){.gf-row,.gf-tracks,.gf-checks.c2,.gf-checks.c3{grid-template-columns:1fr}}
 .gf-wa{border:1px solid #b9c5d3;border-radius:3px;padding:20px 22px;margin:0 0 30px;background:#F4F7FA}.gf-wa h3{margin-bottom:6px}.gf-wa p{color:var(--steel);margin-bottom:14px}
+
+/* ---------- Unified blue-area gridlines (one pattern, one motion, every blue area) ---------- */
+.site-header,.band-navy,.band-deep,.cta,.site-footer,.gc-rail{position:relative;isolation:isolate;overflow:hidden}
+.site-header{position:sticky;overflow:visible}
+.site-header::before,.band-navy::before,.band-deep::before,.cta::before,.site-footer::before,.gc-rail::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.10;
+  background-image:linear-gradient(#5b89b5 1px,transparent 1px),linear-gradient(90deg,#5b89b5 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.35) 0%,#000 45%,#000 100%);
+  mask-image:linear-gradient(100deg,rgba(0,0,0,.35) 0%,#000 45%,#000 100%);
+  animation:gridDrift 48s linear infinite}
+/* the header grid is clipped to the bar, not to its dropdown */
+.site-header::before{overflow:hidden;clip-path:inset(0)}
+/* a faint light pass travels across each blue area */
+.site-header::after,.band-navy::after,.band-deep::after,.cta::after,.site-footer::after,.gc-rail::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent,rgba(46,134,222,.12) 50%,transparent);
+  transform:translateX(-120%);animation:gridSweep 14s ease-in-out infinite;animation-delay:var(--gd,0s)}
+.band-deep::after{--gd:3s}.cta::after{--gd:6s}.site-footer::after{--gd:9s}.site-header::after{--gd:1s}
+@keyframes gridDrift{to{background-position:76px 76px}}
+@keyframes gridSweep{0%{transform:translateX(-120%);opacity:0}12%{opacity:1}55%{opacity:1}70%,100%{transform:translateX(330%);opacity:0}}
+/* the old hero/page-head grid is replaced by the shared one above */
+.grid-bg::before{opacity:.10;background-size:76px 76px}
+.nav-links{background-image:linear-gradient(rgba(91,137,181,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(91,137,181,.10) 1px,transparent 1px);background-size:76px 76px}
+@media(min-width:761px){.nav-links{background-image:none}}
+@media(prefers-reduced-motion:reduce){
+  .site-header::before,.band-navy::before,.band-deep::before,.cta::before,.site-footer::before,.gc-rail::before,
+  .site-header::after,.band-navy::after,.band-deep::after,.cta::after,.site-footer::after,.gc-rail::after{animation:none}
+  .site-header::after,.band-navy::after,.band-deep::after,.cta::after,.site-footer::after,.gc-rail::after{display:none}
+}
+@media print{.site-header::before,.band-navy::before,.band-deep::before,.cta::before,.site-footer::before,.site-header::after,.band-navy::after,.band-deep::after,.cta::after,.site-footer::after{display:none}}

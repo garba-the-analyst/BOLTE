@@ -110,7 +110,7 @@ def head(title, desc, page):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=grid1">
 <script>document.documentElement.className+=' js';</script>
 </head>
 <body>
@@ -642,7 +642,7 @@ pages["guild.html"] = head("Join the BOLTE Guild | BOLTE", "Apply to join the BO
 </div>
 </section>
 <section class="band band-white gc-band">
-<link rel="stylesheet" href="assets/css/guild.css">
+<link rel="stylesheet" href="assets/css/guild.css?v=grid1">
 <div class="wrap">
 <div class="rv">{guild_form(GUILD_WHATSAPP)}</div>
 </div>
