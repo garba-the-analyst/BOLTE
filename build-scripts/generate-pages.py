@@ -17,14 +17,14 @@ SITE = (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2].strip("/") else "https:
 # ------------------------------------------------------------------ team data
 # Members who chose initials-only display (roster Q9) are shown as initials until they re-consent.
 TEAM_FOUNDERS = [
-    ("Abdullahi Garba", "Co-founder, CEO and CTO", "Leads engineering direction, R&amp;D projects and product architecture.", "p1-garba.jpg"),
-    ("Essien Frances", "Co-founder, COO and Research Lead", "Leads operations, partnerships, compliance and the research project.", "p2-frances.jpg"),
+    ("Abdullahi Garba", "Co-founder, CEO and CTO", "Sets the technical direction and owns software, cybersecurity and data across every project.", "p1-garba.jpg"),
+    ("Essien Frances", "Co-founder, COO and Research Lead", "Runs operations and the research programme, and leads the responsible-use review.", "p2-frances.jpg"),
 ]
 TEAM_CORE = [
-    ("David Uzondu", "Lead Engineer", "Hardware, embedded and RF systems, and engineering standards.", "c-david.jpg"),
-    ("Abdulazeez Masud", "Assistant to the Lead Engineer", "Hardware, CAD, electronics and systems support.", "d-abdulazeez.jpg"),
-    ("Essien Timiobong Dunnhill", "Treasurer and Research Assistant", "Financial records, reporting and research support.", "b1-timi.jpg"),
-    ("Yusuf Azeemah Oyiza", "Product Designer and Manager", "Delivery planning, quality assurance and design.", "b2-azeemah.jpg"),
+    ("David Uzondu", "Lead Engineer", "Materials science, combustion, propulsion and the chemical side of engineering.", "c-david.jpg"),
+    ("Abdulazeez Masud", "Engineering Lead, Structures, Electronics and Systems", "Structures, electronics, embedded and systems engineering.", "d-abdulazeez.jpg"),
+    ("Essien Timiobong Dunnhill", "Company Secretary and Treasurer", "Company records, ledgers and financial reporting, and IT administration.", "b1-timi.jpg"),
+    ("Yusuf Azeemah Oyiza", "Product Designer and Product Manager", "Engineering design, 3D modelling, requirements and project coordination.", "b2-azeemah.jpg"),
 ]
 
 def rv(i=0):
@@ -539,7 +539,7 @@ pages["team.html"] = head(
     "The people building BOLTE: two co-founders and a multidisciplinary engineering team.",
     "team.html") + page_head(
     "The people building BOLTE.",
-    "A small, multidisciplinary team of engineers, researchers and designers, led by two co-founders.") + f'''
+    "Two co-founders and four core members, each with a clear area of responsibility across engineering, research, design and operations.") + f'''
 <section class="band band-pale">
 <div class="wrap">
 <h2 class="h2" style="margin-bottom:44px">Co-founders</h2>
